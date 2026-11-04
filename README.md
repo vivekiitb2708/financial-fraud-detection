@@ -4,6 +4,12 @@ A reproducible machine-learning evaluation project using **30,000 simulated tran
 
 **AI-assisted learning project. All data and labels are synthetic. Not a real fraud detector, financial service or client engagement.** The implementation and simulated data were generated for this learning project. Scores and performance cannot be generalized to real transactions.
 
+## Case study
+
+**Review capacity changes what the model catches.** Increasing the validation alert cap from 1% to 5% raised held-out recall from 22.6% to 51.6%, while precision fell from 47.7% to 19.9%. The thresholds were chosen on validation data and applied to a later test window.
+
+[Read the analysis and limitations](reports/CASE_STUDY.md). Reproduce with `python train.py` then `python case_study.py`.
+
 ![Precision–recall comparison](reports/precision_recall.svg)
 
 ## Quick start
@@ -75,6 +81,3 @@ Synthetic observations are not a real financial population. No customer IDs, gro
 - [scikit-learn: precision–recall evaluation](https://scikit-learn.org/stable/auto_examples/model_selection/plot_precision_recall.html)
 - [scikit-learn: average precision](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html)
 
-## Portfolio use
-
-Review, run, explain and extend this implementation. Keep AI-assistance and synthetic-data disclosures. State the methods and actual held-out results you understand; do not present this as production work or claim actual prevented fraud.
