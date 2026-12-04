@@ -1,0 +1,7 @@
+(function(){"use strict";
+const fields=[["amount","Illustrative USD amount",1,15000,false],["hour","Hour",0,23,true],["distance","Distance (km)",0,2000,false],["velocity","Prior transactions in 1h",0,50,true],["device","New device (0/1)",0,1,true],["age","Account age (days)",1,3000,false]];
+const presets=[{name:"Example A",amount:75,hour:12,distance:20,velocity:1,device:0,age:365},{name:"Example B",amount:8500,hour:2,distance:900,velocity:8,device:1,age:10},{name:"Example C",amount:250,hour:18,distance:40,velocity:2,device:0,age:700}];
+function score(p,m){for(const [k,label,lo,hi,whole] of fields){const v=p[k];if(typeof v!=="number"||!Number.isFinite(v)||v<lo||v>hi||(whole&&!Number.isInteger(v)))throw Error(label+" must be within "+lo+"–"+hi+(whole?" (integer)":""))}const x=[Math.log1p(p.amount),p.hour,p.distance,p.velocity,p.device,p.age];const logit=m.intercept+x.reduce((s,v,i)=>s+(v-m.mean[i])/m.scale[i]*m.coef[i],0);const value=1/(1+Math.exp(-logit));return {score:value,threshold:m.threshold,decision:value>=m.threshold?"flag for review":"no alert"}}
+function metrics(r){const total=r.tn+r.fp+r.fn+r.tp;return {precision:r.tp+r.fp?r.tp/(r.tp+r.fp):0,recall:r.tp+r.fn?r.tp/(r.tp+r.fn):0,alert_rate:total?(r.tp+r.fp)/total:0,illustrative_cost:r.fp+25*r.fn}}
+const api={fields,presets,score,metrics};if(typeof module!=="undefined")module.exports=api;else globalThis.RiskEngine=api;
+})();
