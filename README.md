@@ -1,5 +1,7 @@
 # Financial Fraud Detection Lab
 
+[![Python Tests](https://github.com/vivekiitb2708/financial-fraud-detection/actions/workflows/tests.yml/badge.svg)](https://github.com/vivekiitb2708/financial-fraud-detection/actions/workflows/tests.yml)
+
 A reproducible machine-learning evaluation project using **30,000 simulated transactions**. Compares logistic regression and random forest with a no-alert baseline and a fixed heuristic, then demonstrates the selected model in an optional local Streamlit app.
 
 **AI-assisted learning project. All data and labels are synthetic. Not a real fraud detector, financial service or client engagement.** The implementation and simulated data were generated for this learning project. Scores and performance cannot be generalized to real transactions.
@@ -81,3 +83,8 @@ Synthetic observations are not a real financial population. No customer IDs, gro
 - [scikit-learn: precision–recall evaluation](https://scikit-learn.org/stable/auto_examples/model_selection/plot_precision_recall.html)
 - [scikit-learn: average precision](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html)
 
+
+
+## Continuous integration
+
+GitHub Actions is configured to run the unit tests on Windows and Ubuntu using Python 3.12. See the status badge above for the latest run. Synthetic data and tests do not establish production performance.
