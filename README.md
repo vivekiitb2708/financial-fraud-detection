@@ -50,7 +50,41 @@ Run training first. The app loads only the locally generated `artifacts/model.jo
 Average precision is scikit-learn's weighted precision–recall summary, not trapezoidal PR-AUC. A constant-score baseline has AP equal to held-out prevalence. No-alert precision is reported as zero when no positives are predicted.
 
 ![Confusion matrix](reports/confusion_matrix.svg)
+## Interactive Fraud Detection Dashboard
 
+A Streamlit interface demonstrating transaction scoring
+using a machine learning model trained on synthetic data.
+
+### Example 1 — No Alert
+
+![Low Risk Transaction](fraud-no-alert.png)
+
+- Transaction amount: $75
+- Model score: 0.003
+- Decision threshold: 0.060
+- Outcome: No alert
+
+### Example 2 — Flag for Review
+
+![High Risk Transaction](fraud-flag-review.png)
+
+- Transaction amount: $8,500
+- Model score: 0.415
+- Decision threshold: 0.060
+- Outcome: Flag for review
+
+### Launch the Dashboard
+
+```bash
+python -m pip install -r requirements.txt
+python -m pip install streamlit
+python train.py
+python -m streamlit run app.py
+```
+
+All transactions are simulated. Model scores are
+uncalibrated and are not real-world fraud probabilities.
+This application is for educational purposes only.
 ## Features
 
 | Feature | Definition |
